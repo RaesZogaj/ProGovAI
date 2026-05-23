@@ -1,0 +1,55 @@
+=== TABLE: users ===
+Field: id | Type: int(11) | Null: NO | Key: PRI | Default: 
+Field: parent_id | Type: int(11) | Null: YES | Key: MUL | Default: 
+Field: personal_number | Type: varchar(10) | Null: NO | Key: UNI | Default: 
+Field: email | Type: varchar(100) | Null: NO | Key: UNI | Default: 
+Field: password | Type: varchar(255) | Null: NO | Key:  | Default: 
+Field: is_first_login | Type: tinyint(4) | Null: YES | Key:  | Default: 1
+Field: full_name | Type: varchar(100) | Null: NO | Key:  | Default: 
+Field: phone | Type: varchar(20) | Null: NO | Key:  | Default: 
+Field: municipality | Type: varchar(100) | Null: YES | Key:  | Default: Prishtinë
+Field: birth_date | Type: date | Null: NO | Key:  | Default: 
+Field: gender | Type: enum('M','F') | Null: NO | Key:  | Default: 
+Field: role | Type: enum('admin','officer','citizen') | Null: NO | Key:  | Default: citizen
+Field: id_expiry_date | Type: date | Null: YES | Key:  | Default: 
+Field: business_registration_date | Type: date | Null: YES | Key:  | Default: 
+Field: business_name | Type: varchar(150) | Null: YES | Key:  | Default: 
+Field: created_at | Type: timestamp | Null: NO | Key:  | Default: current_timestamp()
+
+=== TABLE: notifications ===
+Field: id | Type: int(11) | Null: NO | Key: PRI | Default: 
+Field: user_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: citizen_event_id | Type: int(11) | Null: YES | Key: MUL | Default: 
+Field: title | Type: varchar(150) | Null: NO | Key:  | Default: 
+Field: message | Type: text | Null: NO | Key:  | Default: 
+Field: channel | Type: enum('email','sms','system') | Null: NO | Key:  | Default: system
+Field: status | Type: enum('sent','read','archived') | Null: NO | Key:  | Default: sent
+Field: sent_at | Type: timestamp | Null: NO | Key:  | Default: current_timestamp()
+
+=== TABLE: citizen_events ===
+Field: id | Type: int(11) | Null: NO | Key: PRI | Default: 
+Field: user_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: event_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: status | Type: enum('pending','in_progress','completed') | Null: NO | Key:  | Default: pending
+Field: scheduled_date | Type: date | Null: NO | Key:  | Default: 
+Field: triggered_at | Type: timestamp | Null: YES | Key:  | Default: 
+Field: completed_at | Type: timestamp | Null: YES | Key:  | Default: 
+
+=== TABLE: citizen_steps ===
+Field: id | Type: int(11) | Null: NO | Key: PRI | Default: 
+Field: citizen_event_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: step_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: status | Type: enum('pending','completed') | Null: NO | Key:  | Default: pending
+Field: updated_at | Type: timestamp | Null: NO | Key:  | Default: current_timestamp()
+
+=== TABLE: user_documents ===
+Field: id | Type: int(11) | Null: NO | Key: PRI | Default: 
+Field: user_id | Type: int(11) | Null: NO | Key: MUL | Default: 
+Field: document_type | Type: varchar(50) | Null: NO | Key:  | Default: 
+Field: document_name | Type: varchar(100) | Null: NO | Key:  | Default: 
+Field: document_number | Type: varchar(50) | Null: YES | Key:  | Default: 
+Field: expiry_date | Type: date | Null: NO | Key:  | Default: 
+Field: status | Type: varchar(20) | Null: YES | Key:  | Default: active
+Field: additional_info | Type: varchar(255) | Null: YES | Key:  | Default: 
+Field: created_at | Type: timestamp | Null: NO | Key:  | Default: current_timestamp()
+

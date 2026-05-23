@@ -1,0 +1,213 @@
+/* Custom Styles for e-Kosova Proaktive */
+
+:root {
+    --primary-blue: #0B2545;
+    --secondary-blue: #134074;
+    --gold: #FFC72C;
+    --gold-hover: #E0AE20;
+    --bg-light: #EEF4F8;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    transition: all 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Kosovo Government Color Accents */
+.bg-rks-blue {
+    background-color: var(--primary-blue);
+}
+
+.bg-rks-gold {
+    background-color: var(--gold);
+}
+
+.text-rks-blue {
+    color: var(--primary-blue);
+}
+
+.text-rks-gold {
+    color: var(--gold);
+}
+
+.border-rks-gold {
+    border-color: var(--gold);
+}
+
+/* Premium Animations */
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(255, 199, 44, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 199, 44, 0.8);
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 2s infinite;
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(11, 37, 69, 0.1);
+}
+
+/* Accessibility Modes */
+
+/* Simplified Mode (for Elderly & Disabled) */
+body.simplified-mode {
+    font-size: 1.25rem !important;
+    /* 20px */
+    background-color: #FFFFFF !important;
+}
+
+body.simplified-mode h1 {
+    font-size: 2.5rem !important;
+}
+
+body.simplified-mode h2 {
+    font-size: 2rem !important;
+}
+
+body.simplified-mode h3 {
+    font-size: 1.75rem !important;
+}
+
+body.simplified-mode p,
+body.simplified-mode span,
+body.simplified-mode li,
+body.simplified-mode td,
+body.simplified-mode th,
+body.simplified-mode button,
+body.simplified-mode a,
+body.simplified-mode input,
+body.simplified-mode select,
+body.simplified-mode textarea {
+    font-size: 1.35rem !important;
+    line-height: 1.8 !important;
+}
+
+body.simplified-mode .simplified-large-card {
+    padding: 2.5rem !important;
+    border: 3px solid var(--primary-blue) !important;
+    border-radius: 1rem !important;
+    background-color: #F8FAFC !important;
+    margin-bottom: 2rem !important;
+}
+
+body.simplified-mode .simplified-btn {
+    padding: 1.25rem 2.5rem !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    border: 3px solid #000000 !important;
+}
+
+/* High Contrast Mode Toggle overlay */
+body.high-contrast {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .bg-white,
+body.high-contrast .bg-gray-50,
+body.high-contrast .bg-slate-50,
+body.high-contrast .bg-slate-100,
+body.high-contrast .bg-indigo-50,
+body.high-contrast .bg-blue-50 {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+body.high-contrast text-slate-600,
+body.high-contrast text-slate-500,
+body.high-contrast text-gray-500,
+body.high-contrast .text-text-muted {
+    color: #E2E8F0 !important;
+}
+
+body.high-contrast a,
+body.high-contrast button {
+    color: #FFFF00 !important;
+    text-decoration: underline !important;
+}
+
+body.high-contrast .text-rks-blue,
+body.high-contrast .text-indigo-600,
+body.high-contrast .text-blue-600 {
+    color: #FFFF00 !important;
+}
+
+body.high-contrast .bg-rks-blue,
+body.high-contrast .bg-indigo-600,
+body.high-contrast .bg-blue-600 {
+    background-color: #000000 !important;
+    border: 2px solid #FFFF00 !important;
+    color: #FFFF00 !important;
+}
+
+body.high-contrast .bg-rks-gold,
+body.high-contrast .bg-yellow-400 {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+/* Custom Step Progress Tracker */
+.step-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15px;
+    height: 100%;
+    width: 2px;
+    background-color: #CBD5E1;
+    z-index: 0;
+}
+
+.step-item {
+    position: relative;
+    z-index: 1;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EEF4F8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
